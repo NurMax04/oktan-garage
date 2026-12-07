@@ -716,8 +716,9 @@ function fallback(err){
   controls.minPolarAngle=1.05;controls.maxPolarAngle=1.48;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   controls.autoRotate=!reduce;controls.autoRotateSpeed=.6;
-  // телефон: свайп влево-вправо крутит машину, вверх-вниз листает страницу
-  if(matchMedia('(pointer: coarse)').matches){canvas.style.touchAction='pan-y';const h=stage.querySelector('.hint');if(h)h.textContent='Проведите пальцем, чтобы повернуть'}
+  // телефон: как на карте, касание внутри 3D только крутит машину и не листает страницу
+  canvas.style.touchAction='none';stage.style.overscrollBehavior='contain';
+  if(matchMedia('(pointer: coarse)').matches){const h=stage.querySelector('.hint');if(h)h.textContent='Крутите машину пальцем'}
   controls.addEventListener('start',()=>stage.querySelector('.hint')?.classList.add('off'),{once:true});
   const fc=document.createElement('canvas');fc.width=fc.height=512;
   {const g=fc.getContext('2d'),gr=g.createRadialGradient(256,256,0,256,256,256);gr.addColorStop(0,'#2a2c31');gr.addColorStop(.45,'#16171a');gr.addColorStop(1,'#0c0d0f');g.fillStyle=gr;g.fillRect(0,0,512,512)}
