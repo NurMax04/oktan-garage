@@ -733,7 +733,8 @@ function fallback(err){
 
   async function getModel(){
    const res=await fetch('3d/car.json');if(!res.ok)throw new Error('model '+res.status);
-   const total=+res.headers.get('content-length')||16560803,rd=res.body.getReader(),chunks=[];let got=0;
+   // размер распакованного файла: при gzip content-length показывает сжатый
+   const cl=+res.headers.get('content-length'),total=res.headers.get('content-encoding')||!cl?16560803:Math.max(cl,1),rd=res.body.getReader(),chunks=[];let got=0;
    for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;
     $('loadb').style.width=Math.min(100,Math.round(got/total*100))+'%';
     $('loadt').textContent=`Загружаем 3D-модель: ${(got/1048576).toFixed(1)} из ${(total/1048576).toFixed(1)} МБ`}
