@@ -740,8 +740,7 @@ async function start3D(){
    const res=await fetch('3d/car.dat');if(!res.ok)throw new Error('model '+res.status);
    const rd=res.body.getReader(),chunks=[];let got=0;
    for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;
-    $('loadb').style.width=Math.min(100,Math.round(got/MODEL_GZ*100))+'%';
-    $('loadt').textContent=`Загружаем 3D-модель: ${(got/1048576).toFixed(1)} из ${(MODEL_GZ/1048576).toFixed(1)} МБ`}
+    $('loadb').style.width=Math.min(100,Math.round(got/MODEL_GZ*100))+'%'} // текст не меняем: иначе браузер считает его новой отрисовкой (LCP)
    let blob=new Blob(chunks);const sig=new Uint8Array(await blob.slice(0,2).arrayBuffer());
    if(sig[0]===0x1f&&sig[1]===0x8b)blob=await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
    const buf=await blob.arrayBuffer(),dv=new DataView(buf),hl=dv.getUint32(4,true);
